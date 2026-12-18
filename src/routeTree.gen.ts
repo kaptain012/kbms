@@ -10,7 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ApprovalsRouteImport } from './routes/approvals'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as IncidentsRouteImport } from './routes/incidents'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as SocRouteImport } from './routes/soc'
 import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
 import { Route as KnowledgeArticleIdRouteImport } from './routes/knowledge.$articleId'
 import { Route as KnowledgeNewRouteImport } from './routes/knowledge.new'
@@ -21,9 +26,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApprovalsRoute = ApprovalsRouteImport.update({
   id: '/approvals',
   path: '/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IncidentsRoute = IncidentsRouteImport.update({
+  id: '/incidents',
+  path: '/incidents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocRoute = SocRouteImport.update({
+  id: '/soc',
+  path: '/soc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KnowledgeIndexRoute = KnowledgeIndexRouteImport.update({
@@ -49,7 +79,12 @@ const KnowledgeArticleIdEditRoute = KnowledgeArticleIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/approvals': typeof ApprovalsRoute
+  '/assistant': typeof AssistantRoute
+  '/incidents': typeof IncidentsRoute
+  '/roadmap': typeof RoadmapRoute
+  '/soc': typeof SocRoute
   '/knowledge/$articleId': typeof KnowledgeArticleIdRoute
   '/knowledge/new': typeof KnowledgeNewRoute
   '/knowledge/': typeof KnowledgeIndexRoute
@@ -57,7 +92,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/approvals': typeof ApprovalsRoute
+  '/assistant': typeof AssistantRoute
+  '/incidents': typeof IncidentsRoute
+  '/roadmap': typeof RoadmapRoute
+  '/soc': typeof SocRoute
   '/knowledge/$articleId': typeof KnowledgeArticleIdRoute
   '/knowledge/new': typeof KnowledgeNewRoute
   '/knowledge': typeof KnowledgeIndexRoute
@@ -66,7 +106,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/approvals': typeof ApprovalsRoute
+  '/assistant': typeof AssistantRoute
+  '/incidents': typeof IncidentsRoute
+  '/roadmap': typeof RoadmapRoute
+  '/soc': typeof SocRoute
   '/knowledge/$articleId': typeof KnowledgeArticleIdRoute
   '/knowledge/new': typeof KnowledgeNewRoute
   '/knowledge/': typeof KnowledgeIndexRoute
@@ -76,7 +121,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/approvals'
+    | '/assistant'
+    | '/incidents'
+    | '/roadmap'
+    | '/soc'
     | '/knowledge/$articleId'
     | '/knowledge/new'
     | '/knowledge/'
@@ -84,7 +134,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/approvals'
+    | '/assistant'
+    | '/incidents'
+    | '/roadmap'
+    | '/soc'
     | '/knowledge/$articleId'
     | '/knowledge/new'
     | '/knowledge'
@@ -92,7 +147,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/approvals'
+    | '/assistant'
+    | '/incidents'
+    | '/roadmap'
+    | '/soc'
     | '/knowledge/$articleId'
     | '/knowledge/new'
     | '/knowledge/'
@@ -101,7 +161,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   ApprovalsRoute: typeof ApprovalsRoute
+  AssistantRoute: typeof AssistantRoute
+  IncidentsRoute: typeof IncidentsRoute
+  RoadmapRoute: typeof RoadmapRoute
+  SocRoute: typeof SocRoute
   KnowledgeArticleIdRoute: typeof KnowledgeArticleIdRoute
   KnowledgeNewRoute: typeof KnowledgeNewRoute
   KnowledgeIndexRoute: typeof KnowledgeIndexRoute
@@ -117,11 +182,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/approvals': {
       id: '/approvals'
       path: '/approvals'
       fullPath: '/approvals'
       preLoaderRoute: typeof ApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/incidents': {
+      id: '/incidents'
+      path: '/incidents'
+      fullPath: '/incidents'
+      preLoaderRoute: typeof IncidentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soc': {
+      id: '/soc'
+      path: '/soc'
+      fullPath: '/soc'
+      preLoaderRoute: typeof SocRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/knowledge/': {
@@ -157,7 +257,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   ApprovalsRoute: ApprovalsRoute,
+  AssistantRoute: AssistantRoute,
+  IncidentsRoute: IncidentsRoute,
+  RoadmapRoute: RoadmapRoute,
+  SocRoute: SocRoute,
   KnowledgeArticleIdRoute: KnowledgeArticleIdRoute,
   KnowledgeNewRoute: KnowledgeNewRoute,
   KnowledgeIndexRoute: KnowledgeIndexRoute,

@@ -1,9 +1,9 @@
 # Roadmap — NSE AI-KBMS prototype
 
-- [ ] Design system, layout, navigation, role switching, theme
-- [ ] Executive dashboard
-- [ ] Knowledge library, article detail, article editor
-- [ ] Approval workflow
+- [x] Design system, layout, navigation, role switching, theme (written, not yet checked in the browser)
+- [x] Executive dashboard (written, not yet checked in the browser)
+- [x] Knowledge library, article detail, article editor (written, not yet checked in the browser)
+- [x] Approval workflow (written, not yet checked in the browser)
 - [ ] AI assistant (simulated RAG)
 - [ ] SOC dashboard and alert investigation
 - [ ] Incident management and ITSM drafting
