@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApprovalsRouteImport } from './routes/approvals'
+import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
+import { Route as KnowledgeArticleIdRouteImport } from './routes/knowledge.$articleId'
+import { Route as KnowledgeNewRouteImport } from './routes/knowledge.new'
+import { Route as KnowledgeArticleIdEditRouteImport } from './routes/knowledge.$articleId_.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApprovalsRoute = ApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeIndexRoute = KnowledgeIndexRouteImport.update({
+  id: '/knowledge/',
+  path: '/knowledge/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeArticleIdRoute = KnowledgeArticleIdRouteImport.update({
+  id: '/knowledge/$articleId',
+  path: '/knowledge/$articleId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeNewRoute = KnowledgeNewRouteImport.update({
+  id: '/knowledge/new',
+  path: '/knowledge/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeArticleIdEditRoute = KnowledgeArticleIdEditRouteImport.update({
+  id: '/knowledge/$articleId_/edit',
+  path: '/knowledge/$articleId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
+  '/knowledge/$articleId': typeof KnowledgeArticleIdRoute
+  '/knowledge/new': typeof KnowledgeNewRoute
+  '/knowledge/': typeof KnowledgeIndexRoute
+  '/knowledge/$articleId/edit': typeof KnowledgeArticleIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
+  '/knowledge/$articleId': typeof KnowledgeArticleIdRoute
+  '/knowledge/new': typeof KnowledgeNewRoute
+  '/knowledge': typeof KnowledgeIndexRoute
+  '/knowledge/$articleId/edit': typeof KnowledgeArticleIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
+  '/knowledge/$articleId': typeof KnowledgeArticleIdRoute
+  '/knowledge/new': typeof KnowledgeNewRoute
+  '/knowledge/': typeof KnowledgeIndexRoute
+  '/knowledge/$articleId_/edit': typeof KnowledgeArticleIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/approvals'
+    | '/knowledge/$articleId'
+    | '/knowledge/new'
+    | '/knowledge/'
+    | '/knowledge/$articleId/edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/approvals'
+    | '/knowledge/$articleId'
+    | '/knowledge/new'
+    | '/knowledge'
+    | '/knowledge/$articleId/edit'
+  id:
+    | '__root__'
+    | '/'
+    | '/approvals'
+    | '/knowledge/$articleId'
+    | '/knowledge/new'
+    | '/knowledge/'
+    | '/knowledge/$articleId_/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApprovalsRoute: typeof ApprovalsRoute
+  KnowledgeArticleIdRoute: typeof KnowledgeArticleIdRoute
+  KnowledgeNewRoute: typeof KnowledgeNewRoute
+  KnowledgeIndexRoute: typeof KnowledgeIndexRoute
+  KnowledgeArticleIdEditRoute: typeof KnowledgeArticleIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/approvals': {
+      id: '/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof ApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge/': {
+      id: '/knowledge/'
+      path: '/knowledge'
+      fullPath: '/knowledge/'
+      preLoaderRoute: typeof KnowledgeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge/$articleId': {
+      id: '/knowledge/$articleId'
+      path: '/knowledge/$articleId'
+      fullPath: '/knowledge/$articleId'
+      preLoaderRoute: typeof KnowledgeArticleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge/new': {
+      id: '/knowledge/new'
+      path: '/knowledge/new'
+      fullPath: '/knowledge/new'
+      preLoaderRoute: typeof KnowledgeNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge/$articleId_/edit': {
+      id: '/knowledge/$articleId_/edit'
+      path: '/knowledge/$articleId/edit'
+      fullPath: '/knowledge/$articleId/edit'
+      preLoaderRoute: typeof KnowledgeArticleIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApprovalsRoute: ApprovalsRoute,
+  KnowledgeArticleIdRoute: KnowledgeArticleIdRoute,
+  KnowledgeNewRoute: KnowledgeNewRoute,
+  KnowledgeIndexRoute: KnowledgeIndexRoute,
+  KnowledgeArticleIdEditRoute: KnowledgeArticleIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
