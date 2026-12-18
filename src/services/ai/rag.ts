@@ -138,3 +138,33 @@ export function answerToText(a: AssistantAnswer): string {
   if (a.sources.length) lines.push(`Sources: ${a.sources.map((s) => s.id).join(", ")}`);
   return lines.join("\n");
 }
+
+/** The approved articles an answer cites, re-checked against the role, as the only text a language model may draw on. */
+export function groundingFor(answer: AssistantAnswer, articles: Article[], role: Role) {
+  if (answer.kind !== "answer") return [];
+  return answer.sources
+    .map((s) => articles.find((a) => a.id === s.id))
+    .filter((a): a is Article => !!a && isApprovedKnowledgeFor(role, a))
+    .map((a) => ({
+      id: a.id,
+      title: a.title,
+      version: a.version,
+      description: a.description,
+      procedure: a.procedure,
+      escalation: a.escalation,
+    }));
+}
+
+/** A model may reword an answer; what was retrieved, cited and hidden stays as the permission-checked retrieval decided. */
+export function applyDraft(
+  answer: AssistantAnswer,
+  draft: { intro: string; steps: string[]; escalation: string } | null,
+): AssistantAnswer {
+  if (!draft || answer.kind !== "answer" || !draft.intro.trim()) return answer;
+  return {
+    ...answer,
+    intro: draft.intro,
+    steps: draft.steps.length > 0 ? draft.steps : answer.steps,
+    escalation: draft.escalation || answer.escalation,
+  };
+}

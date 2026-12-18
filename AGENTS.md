@@ -32,6 +32,7 @@ use the editor.
 ## Project rules
 
 - All app state lives in the in-app mock store (`src/store/app-store.ts`); pages never fetch. Why: the preview cannot run the Python server.
+- The only server call is the assistant's wording step (`src/lib/assistant.functions.ts`, own `GEMINI_API_KEY`, called directly, not via the Lovable gateway). Retrieval, clearance, refusals and citations stay in `src/services/ai/rag.ts`; the model gets only the cited articles and its failure falls back to the built-in answer. Why: the owner chose their own Gemini key, and guardrails must not depend on a model.
 - Access rules live in `src/auth/permissions.ts` and `src/lib/workflow.ts`, and store actions re-check them; pages only hide controls. Why: one place to change a rule.
 - `backend/` is a standalone FastAPI demo for local use and mirrors those rules; it is not deployed or imported by the web app.
 - Data is synthetic and dates derive from `DEMO_NOW` in `src/lib/format.ts`. Why: server and browser must render the same values.

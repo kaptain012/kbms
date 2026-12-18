@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bot, Lock, Send, ShieldCheck, ThumbsDown, ThumbsUp, User } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Bot, Lock, Send, ShieldCheck, Sparkles, ThumbsDown, ThumbsUp, User } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -11,8 +12,9 @@ import { Pill, SimBadge, StatusPill } from "@/components/shared/Pill";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { usePermission } from "@/hooks/use-permission";
+import { draftAssistantAnswer } from "@/lib/assistant.functions";
 import { cn } from "@/lib/utils";
-import { answerQuestion, type AssistantAnswer } from "@/services/ai/rag";
+import { answerQuestion, applyDraft, groundingFor, type AssistantAnswer } from "@/services/ai/rag";
 import { useAppStore } from "@/store/app-store";
 
 export const Route = createFileRoute("/assistant")({
@@ -34,6 +36,7 @@ interface Message {
   from: "user" | "assistant";
   text: string;
   answer?: AssistantAnswer;
+  byGemini?: boolean;
 }
 
 const STARTERS = [
@@ -51,12 +54,19 @@ const KIND_LABEL: Record<AssistantAnswer["kind"], { label: string; tone: "ok" | 
   refused: { label: "Action refused: read-only assistant", tone: "crit" },
 };
 
-function AnswerCard({ answer, onFeedback }: { answer: AssistantAnswer; onFeedback: (helpful: boolean) => void }) {
+function AnswerCard({ answer, byGemini, onFeedback }: { answer: AssistantAnswer; byGemini: boolean; onFeedback: (helpful: boolean) => void }) {
   const [rated, setRated] = useState<boolean | null>(null);
   const kind = KIND_LABEL[answer.kind];
   return (
     <div className="space-y-3">
-      <Pill tone={kind.tone}>{kind.label}</Pill>
+      <div className="flex flex-wrap items-center gap-2">
+        <Pill tone={kind.tone}>{kind.label}</Pill>
+        {byGemini && (
+          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+            <Sparkles className="size-3.5" /> Written by Gemini from the cited articles
+          </span>
+        )}
+      </div>
       <p className="text-sm leading-relaxed">{answer.intro}</p>
       {answer.steps.length > 0 && (
         <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed marker:font-semibold marker:text-info-fg">
@@ -149,16 +159,15 @@ function Assistant() {
   const [thinking, setThinking] = useState(false);
   const counter = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const conversation = useRef(0);
+  const draftAnswer = useServerFn(draftAssistantAnswer);
 
   // Answers are tied to the role they were retrieved for, so a role switch starts a new conversation.
   useEffect(() => {
     setMessages([]);
     setThinking(false);
-    if (timer.current) clearTimeout(timer.current);
+    conversation.current += 1;
   }, [role]);
-
-  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
   useEffect(() => {
     if (messages.length > 0) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -174,20 +183,31 @@ function Assistant() {
     setMessages((m) => [...m, { id: userId, from: "user", text: q }]);
     setInput("");
     setThinking(true);
-    timer.current = setTimeout(() => {
-      const answer = answerQuestion(q, articles, role);
+    const started = conversation.current;
+    // Retrieval, permissions, refusals and citations are decided here; Gemini only words a grounded answer.
+    const found = answerQuestion(q, articles, role);
+    const grounding = groundingFor(found, articles, role);
+    const finish = (answer: AssistantAnswer, byGemini: boolean) => {
+      if (started !== conversation.current) return;
       counter.current += 1;
-      setMessages((m) => [...m, { id: counter.current, from: "assistant", text: answer.intro, answer }]);
+      setMessages((m) => [...m, { id: counter.current, from: "assistant", text: answer.intro, answer, byGemini }]);
       setThinking(false);
       audit(
         answer.kind === "answer"
-          ? "AI assistant query answered with citations"
+          ? `AI assistant query answered with citations${byGemini ? " (Gemini)" : ""}`
           : answer.kind === "refused"
             ? "AI assistant refused an action request"
             : "AI assistant query: no approved knowledge found",
         answer.sources.map((s) => s.id).join(", ") || "No source",
       );
-    }, 650);
+    };
+    if (grounding.length === 0) {
+      finish(found, false);
+      return;
+    }
+    draftAnswer({ data: { question: q, articles: grounding } })
+      .then(({ draft }) => finish(applyDraft(found, draft), draft !== null))
+      .catch(() => finish(found, false));
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -200,7 +220,7 @@ function Assistant() {
       <PageHeader
         title="AI Assistant"
         description="Ask a question in plain language. Answers come only from approved, published articles your role is cleared for, and always show their sources."
-        eyebrow={<SimBadge label="Simulated retrieval" />}
+        eyebrow={<SimBadge label="Synthetic articles · answers written by Gemini" />}
       />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <section className="flex min-h-[560px] flex-col rounded-2xl border bg-card shadow-card">
@@ -246,6 +266,7 @@ function Assistant() {
                     <>
                       <AnswerCard
                         answer={m.answer}
+                        byGemini={m.byGemini === true}
                         onFeedback={(helpful) => {
                           audit(`AI answer feedback: ${helpful ? "helpful" : "not helpful"}`, m.answer?.sources[0]?.id ?? "No source");
                           toast.success("Thanks, your feedback was recorded.");
@@ -311,6 +332,7 @@ function Assistant() {
             <ul className="space-y-2.5 text-sm">
               {[
                 "Answers only from approved, published articles",
+                "Gemini only words the answer; it sees just the cited articles",
                 "Every answer cites the article and version",
                 "Says so when nothing approved is found",
                 "Read-only: never carries out actions",

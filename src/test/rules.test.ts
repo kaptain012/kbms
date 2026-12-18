@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { can, hasClearance, isApprovedKnowledgeFor } from "@/auth/permissions";
 import { nextStatusOnApprove, reviewCheck } from "@/lib/workflow";
 import { seedArticles } from "@/mocks/articles";
-import { answerQuestion } from "@/services/ai/rag";
+import { answerQuestion, applyDraft, groundingFor } from "@/services/ai/rag";
 import { buildInvestigation } from "@/services/soc/investigation";
 import { seedAlerts } from "@/mocks/alerts";
 import { useAppStore } from "@/store/app-store";
@@ -68,6 +68,32 @@ describe("assistant", () => {
     expect(contributor.restrictedHidden).toBe(true);
     const analyst = answerQuestion(q, seedArticles, "SOC Analyst");
     expect(analyst.sources.map((s) => s.id)).toContain("KB-SOC-003");
+  });
+});
+
+describe("assistant with a language model", () => {
+  const draft = { intro: "Reworded.", steps: ["Reworded step"], escalation: "" };
+
+  it("keeps the retrieved citations when a model rewords the answer", () => {
+    const a = answerQuestion("How do I troubleshoot ATS login failures?", seedArticles, "Systems Administrator");
+    const b = applyDraft(a, draft);
+    expect(b.intro).toBe("Reworded.");
+    expect(b.sources).toEqual(a.sources);
+    expect(b.escalation).toBe(a.escalation);
+  });
+
+  it("never lets a model turn a refusal or a not-found reply into an answer", () => {
+    const refused = answerQuestion("Restart the ATS gateway", seedArticles, "System Administrator");
+    expect(applyDraft(refused, draft)).toEqual(refused);
+    expect(groundingFor(refused, seedArticles, "System Administrator")).toEqual([]);
+    const none = answerQuestion("How do I configure the canteen coffee machine?", seedArticles, "System Administrator");
+    expect(applyDraft(none, draft).kind).toBe("no_match");
+  });
+
+  it("sends a model only articles the role is cleared for", () => {
+    const q = "How do I respond to repeated authentication failure alerts?";
+    const a = answerQuestion(q, seedArticles, "Knowledge Contributor");
+    expect(groundingFor(a, seedArticles, "Knowledge Contributor").map((x) => x.id)).not.toContain("KB-SOC-003");
   });
 });
 
