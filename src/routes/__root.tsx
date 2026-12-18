@@ -89,10 +89,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NSE AI-KBMS | IT Knowledge Hub prototype" },
+      { title: "NSE KBMS | Hub prototype" },
       { name: "description", content: "Prototype of the NSE AI-Driven IT Knowledge Base Management System: governed knowledge, a grounded AI assistant, and SOC and incident intelligence. Synthetic data." },
       { name: "author", content: "Kingsley Mark" },
-      { property: "og:title", content: "NSE AI-KBMS | IT Knowledge Hub prototype" },
+      { property: "og:title", content: "NSE KBMS | Hub prototype" },
       { property: "og:description", content: "Governed IT knowledge, a grounded AI assistant, and SOC and incident intelligence. Prototype with synthetic data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

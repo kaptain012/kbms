@@ -27,9 +27,9 @@ export const Route = createFileRoute("/knowledge/")({
   },
   head: () => ({
     meta: [
-      { title: "Knowledge Library | NSE AI-KBMS" },
+      { title: "Knowledge Library | NSE KBMS" },
       { name: "description", content: "Search approved IT procedures, runbooks and SOC playbooks by keyword and category." },
-      { property: "og:title", content: "Knowledge Library | NSE AI-KBMS" },
+      { property: "og:title", content: "Knowledge Library | NSE KBMS" },
       { property: "og:description", content: "Search approved IT procedures, runbooks and SOC playbooks by keyword and category." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

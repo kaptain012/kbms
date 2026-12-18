@@ -24,7 +24,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: "Stage 1 · Knowledge",
     items: [
-      { title: "Executive Dashboard", to: "/", icon: LayoutDashboard },
+      { title: "Dashboard", to: "/", icon: LayoutDashboard },
       { title: "Knowledge Library", to: "/knowledge", icon: BookOpen, permission: "knowledge.read" },
       { title: "Approvals", to: "/approvals", icon: ClipboardCheck },
     ],

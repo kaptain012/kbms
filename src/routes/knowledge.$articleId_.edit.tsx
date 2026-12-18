@@ -9,9 +9,9 @@ import { useAppStore, useCurrentUser } from "@/store/app-store";
 export const Route = createFileRoute("/knowledge/$articleId_/edit")({
   head: ({ params }) => ({
     meta: [
-      { title: `Edit ${params.articleId} | NSE AI-KBMS` },
+      { title: `Edit ${params.articleId} | NSE KBMS` },
       { name: "description", content: "Edit a draft knowledge article." },
-      { property: "og:title", content: `Edit ${params.articleId} | NSE AI-KBMS` },
+      { property: "og:title", content: `Edit ${params.articleId} | NSE KBMS` },
       { property: "og:description", content: "Edit a draft knowledge article." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

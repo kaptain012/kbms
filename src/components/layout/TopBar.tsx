@@ -37,7 +37,7 @@ function Breadcrumbs() {
       {parts.length === 0 ? (
         <>
           <ChevronRight className="size-3.5 text-muted-foreground" />
-          <span className="font-medium">Executive Dashboard</span>
+          <span className="font-medium">Dashboard</span>
         </>
       ) : (
         parts.map((p, i) => (

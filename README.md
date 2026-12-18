@@ -1,29 +1,24 @@
-# Welcome to your Lovable project
+# NSE KBMS prototype
 
-This project was built with [Lovable](https://lovable.dev).
+Demonstration prototype of an IT knowledge base management system in three stages:
+governed knowledge, a grounded AI assistant, and SOC and incident intelligence.
+All data is synthetic and every integration is simulated. It is not an NSE production system.
 
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev      # http://localhost:8080
+bun run test
 ```
 
-## Built with
+## Structure
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `src/routes` pages: Dashboard, Knowledge Library, Approvals, AI Assistant, SOC Dashboard, Incidents, Administration, Roadmap
+- `src/store` in-app mock backend (resets on reload); every action writes an audit entry
+- `src/auth`, `src/lib/workflow.ts` roles, clearance and approval rules
+- `src/services` simulated assistant retrieval and alert investigation
+- `src/mocks` synthetic articles, incidents, alerts and users
+- `backend` optional FastAPI server for local use, with the same rules (see `backend/README.md`)
+
+Switch roles from the top bar to see how access changes.

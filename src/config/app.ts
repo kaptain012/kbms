@@ -1,6 +1,6 @@
 /** Central configuration. Enterprise endpoints are read from environment variables (see .env.example). */
 export const appConfig = {
-  name: "NSE AI-KBMS",
+  name: "NSE KBMS",
   fullName: "NSE AI-Driven IT Knowledge Base Management System",
   /** When set, API services can be pointed at the FastAPI backend in /backend. */
   apiBaseUrl: (import.meta.env["VITE_API_BASE_URL"] as string | undefined) ?? "",

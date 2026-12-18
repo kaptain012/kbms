@@ -21,9 +21,9 @@ import { useAppStore, useCurrentUser } from "@/store/app-store";
 export const Route = createFileRoute("/knowledge/$articleId")({
   head: ({ params }) => ({
     meta: [
-      { title: `${params.articleId} | Knowledge Library | NSE AI-KBMS` },
+      { title: `${params.articleId} | Knowledge Library | NSE KBMS` },
       { name: "description", content: `Knowledge article ${params.articleId}: approved procedure, governance and version history.` },
-      { property: "og:title", content: `${params.articleId} | Knowledge Library | NSE AI-KBMS` },
+      { property: "og:title", content: `${params.articleId} | Knowledge Library | NSE KBMS` },
       { property: "og:description", content: `Knowledge article ${params.articleId}: approved procedure, governance and version history.` },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },

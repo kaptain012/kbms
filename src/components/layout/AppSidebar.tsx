@@ -44,8 +44,8 @@ export function AppSidebar() {
           <BrandMark className="size-9 shrink-0" />
           {!collapsed && (
             <div className="min-w-0 leading-tight">
-              <div className="truncate text-sm font-semibold text-sidebar-foreground">NSE AI-KBMS</div>
-              <div className="truncate text-[11px] text-sidebar-foreground/60">IT Knowledge Hub · Prototype</div>
+              <div className="truncate text-sm font-semibold text-sidebar-foreground">NSE KBMS</div>
+              <div className="truncate text-[11px] text-sidebar-foreground/60">Hub · Prototype</div>
             </div>
           )}
         </Link>

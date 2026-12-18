@@ -75,6 +75,7 @@ interface AppState {
   setAlertStatus: (id: string, status: AlertStatus) => void;
   createTicketFromAlert: (alertId: string, draft: { title: string; description: string; priority: Priority }) => Result & { id: string };
 
+  createIncident: (input: { title: string; description: string; service: string; priority: Priority; relatedArticleIds: string[] }) => Result & { id: string };
   updateIncident: (id: string, patch: { status?: IncidentStatus; assignee?: string; priority?: Priority }) => Result;
   escalateIncident: (id: string, to: string, reason: string) => Result;
   resolveIncident: (id: string, resolution: string) => Result;
@@ -351,6 +352,40 @@ export const useAppStore = create<AppState>((set, get) => {
       audit("Approved ITSM ticket draft (simulated create)", id);
       notify("ITSM ticket created", `${id} created from ${alertId} after analyst approval.`, "ok");
       return { ...ok(`${id} created from ${alertId}.`), id };
+    },
+
+    createIncident: (input) => {
+      if (!can(get().role, "incident.manage"))
+        return { ...refuse("Log incident", "New incident", `The ${get().role} role has read-only access to incidents.`), id: "" };
+      if (input.title.trim().length < 5) return { ...denied("Enter a short title for the incident."), id: "" };
+      const max = Math.max(...get().incidents.map((i) => Number(i.id.replace("INC-", ""))));
+      const id = `INC-${max + 1}`;
+      const sla: Record<Priority, number> = { P1: 1, P2: 4, P3: 8, P4: 24 };
+      const at = nowIso();
+      const incident: Incident = {
+        id,
+        title: input.title.trim(),
+        description: input.description.trim(),
+        service: input.service,
+        type: "Service desk request",
+        priority: input.priority,
+        status: "New",
+        assignee: "Unassigned",
+        reporter: DEMO_USER.name,
+        department: "IT Operations",
+        openedAt: at,
+        slaDueAt: new Date(Date.parse(at) + sla[input.priority] * 3_600_000).toISOString(),
+        resolvedAt: null,
+        relatedArticleIds: input.relatedArticleIds,
+        history: [{ at, actor: DEMO_USER.name, text: `Incident logged and classified as ${input.priority}.` }],
+        resolution: "",
+        sourceAlertId: null,
+        escalatedTo: null,
+      };
+      set((s) => ({ incidents: [incident, ...s.incidents] }));
+      audit("Logged incident (simulated ITSM)", id);
+      notify("Incident logged", `${id} ${incident.title}`, "info");
+      return { ...ok(`${id} logged.`), id };
     },
 
     updateIncident: (id, patch) => {

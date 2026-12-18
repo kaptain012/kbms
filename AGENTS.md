@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All app state lives in the in-app mock store (`src/store/app-store.ts`); pages never fetch. Why: the preview cannot run the Python server.
+- Access rules live in `src/auth/permissions.ts` and `src/lib/workflow.ts`, and store actions re-check them; pages only hide controls. Why: one place to change a rule.
+- `backend/` is a standalone FastAPI demo for local use and mirrors those rules; it is not deployed or imported by the web app.
+- Data is synthetic and dates derive from `DEMO_NOW` in `src/lib/format.ts`. Why: server and browser must render the same values.
+- Rule tests go in `src/test/rules.test.ts` (web) and `backend/tests` (API).

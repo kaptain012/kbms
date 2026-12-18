@@ -20,9 +20,9 @@ import type { Article } from "@/types";
 export const Route = createFileRoute("/approvals")({
   head: () => ({
     meta: [
-      { title: "Knowledge Approvals | NSE AI-KBMS" },
+      { title: "Knowledge Approvals | NSE KBMS" },
       { name: "description", content: "Review queue and lifecycle for knowledge articles: draft, technical review, security review, owner approval, publish and periodic review." },
-      { property: "og:title", content: "Knowledge Approvals | NSE AI-KBMS" },
+      { property: "og:title", content: "Knowledge Approvals | NSE KBMS" },
       { property: "og:description", content: "Review queue and lifecycle for knowledge articles, with segregation of duties." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

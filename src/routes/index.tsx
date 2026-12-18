@@ -48,9 +48,9 @@ import { useAppStore, useCurrentUser } from "@/store/app-store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Executive Dashboard | NSE AI-KBMS" },
+      { title: "Dashboard | NSE KBMS" },
       { name: "description", content: "Knowledge, incident, security and AI adoption KPIs for NSE IT management. Prototype with synthetic data." },
-      { property: "og:title", content: "Executive Dashboard | NSE AI-KBMS" },
+      { property: "og:title", content: "Dashboard | NSE KBMS" },
       { property: "og:description", content: "Knowledge, incident, security and AI adoption KPIs for NSE IT management. Prototype with synthetic data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
